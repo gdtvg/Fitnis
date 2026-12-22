@@ -16,6 +16,7 @@
     "@google/genai": "^2.4.0",
     "@lenso/tokens": "^0.12.1",
     "@lenso/ui": "^0.12.1",
+    "@netlify/functions": "^7.1.1",
     "@radix-ui/react-slot": "^1.5.4",
     "@stylexjs/stylex": "^0.19.2",
     "@tailwindcss/vite": "^4.3.3",
