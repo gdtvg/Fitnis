@@ -1,0 +1,205 @@
+@import "@lenso/tokens/styles.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Apple HIG + Lenso UI semantic surface hierarchy (Light & Dark) */
+:root {
+  --form-surface-0: #f2f2f7;
+  --form-surface-1: #ffffff;
+  --form-surface-2: #e9e9ef;
+  --form-ink-primary: #111113;
+  --form-ink-secondary: #52525b;
+  --form-ink-tertiary: #71717a;
+  --form-border: rgba(0, 0, 0, 0.08);
+  --form-accent: #0071e3;
+  --form-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -14px rgba(0, 0, 0, 0.08);
+  --form-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --background: 240 20% 96%;
+  --foreground: 240 6% 7%;
+
+  /* Harmonize Lenso internal tokens with FORM's Apple grouped surface hierarchy */
+  --lenso-tint: #0071e3;
+  --lenso-tint-text: #0066cc;
+  --lenso-background-primary: #f2f2f7;
+  --lenso-background-secondary: #ffffff;
+  --lenso-background-tertiary: #e9e9ef;
+  --lenso-separator: rgba(0, 0, 0, 0.08);
+  --lenso-control-segment-selected: #ffffff;
+
+  /* Contrast-safe (>= 4.5:1) league tones on Light surfaces */
+  --league-bronze: #8b5e2b;
+  --league-silver: #525b66;
+  --league-gold: #9a6700;
+  --league-platinum: #0369a1;
+  --league-diamond: #4338ca;
+}
+
+.dark,
+[data-theme="dark"] {
+  --form-surface-0: #0a0a0c;
+  --form-surface-1: #131418;
+  --form-surface-2: #1c1d23;
+  --form-ink-primary: #f5f5f7;
+  --form-ink-secondary: #a1a1aa;
+  --form-ink-tertiary: #71717a;
+  --form-border: rgba(255, 255, 255, 0.09);
+  --form-accent: #5b9dff;
+  --form-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 30px -18px rgba(0, 0, 0, 0.65);
+  --background: 240 9% 4%;
+  --foreground: 240 11% 96%;
+
+  --lenso-tint: #5b9dff;
+  --lenso-tint-text: #7ab1ff;
+  --lenso-background-primary: #0a0a0c;
+  --lenso-background-secondary: #131418;
+  --lenso-background-tertiary: #1c1d23;
+  --lenso-separator: rgba(255, 255, 255, 0.09);
+
+  /* Crisp luminous league tones on Dark surfaces */
+  --league-bronze: #d4a373;
+  --league-silver: #cbd5e1;
+  --league-gold: #f5c451;
+  --league-platinum: #38bdf8;
+  --league-diamond: #818cf8;
+}
+
+@layer base {
+  html {
+    font-family: var(--form-font-sans);
+    background-color: var(--form-surface-0);
+    color: var(--form-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--form-surface-0);
+    color: var(--form-ink-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .form-card {
+    border-radius: 22px;
+    border: 1px solid var(--form-border);
+    background-color: var(--form-surface-1);
+    box-shadow: var(--form-card-shadow);
+  }
+
+  .form-input {
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--form-border);
+    background-color: var(--form-surface-2);
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--form-ink-primary);
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .form-input:focus-visible {
+    border-color: var(--form-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--form-accent) 22%, transparent);
+  }
+
+  .form-select {
+    height: 2.75rem;
+    appearance: none;
+    border-radius: 0.75rem;
+    border: 1px solid var(--form-border);
+    background-color: var(--form-surface-1);
+    padding-left: 0.875rem;
+    padding-right: 2.25rem;
+    font-size: 0.875rem;
+    color: var(--form-ink-primary);
+    outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .form-select:focus-visible {
+    border-color: var(--form-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--form-accent) 22%, transparent);
+  }
+}
+
+/* Harmonize Lenso Card slot with Apple grouped surfaces */
+[data-lenso-slot="card"] {
+  border-radius: 22px;
+  border: 1px solid var(--form-border);
+  background-color: var(--form-surface-1);
+  box-shadow: var(--form-card-shadow);
+}
+
+/* Keyframes required by the supplied 21st.dev hero-1.tsx component */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* iPhone Safe Area helpers */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet glass surface aligned with Lenso tokens for floating chrome only */
+.form-glass-surface {
+  background: color-mix(in srgb, var(--form-surface-1) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-color: var(--form-border);
+}

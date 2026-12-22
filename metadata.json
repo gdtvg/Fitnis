@@ -1,0 +1,6 @@
+{
+  "name": "FORM — Persönliche Fitness-PWA",
+  "description": "Private, installierbare Fitness-, Trainings- und Progress-App mit evidenzbasierter Übungsbibliothek, Jahres-Tracker, Ernährung und sicherem Gemini-KI-Coach.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

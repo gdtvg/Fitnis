@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, settings, and fitness goals isolated to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "unitSystem": { "type": "string", "enum": ["kg", "lb"] },
+        "language": { "type": "string", "enum": ["de", "en"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "theme": { "type": "string", "enum": ["dark", "light", "system"] },
+        "annualWorkoutGoal": { "type": "integer" },
+        "proteinGoalGrams": { "type": "integer" },
+        "hydrationGoalMl": { "type": "integer" },
+        "friendCode": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[A-Z0-9\\-]+$" },
+        "onboardingComplete": { "type": "boolean" },
+        "walkthroughCompleted": { "type": "boolean" },
+        "age": { "type": "integer" },
+        "weightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "sex": { "type": "string", "enum": ["female", "male", "diverse", "unspecified"] },
+        "fitnessGoal": { "type": "string", "enum": ["muscle_gain", "strength", "fat_loss_maintain", "health_endurance"] },
+        "experienceLevel": { "type": "string", "enum": ["Einsteiger", "Mittel", "Fortgeschritten"] },
+        "daysPerWeek": { "type": "integer" },
+        "sessionMinutes": { "type": "integer" },
+        "restrictions": { "type": "string", "maxLength": 400 },
+        "focusMuscles": { "type": "array", "items": { "type": "string" } },
+        "xp": { "type": "integer" },
+        "weeklyXp": { "type": "integer" },
+        "weeklyXpKey": { "type": "string", "maxLength": 16 },
+        "league": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond"] },
+        "prCelebrationsEnabled": { "type": "boolean" },
+        "takesCreatine": { "type": "boolean" },
+        "customProteinPerKg": { "type": "number" },
+        "sharePublicLeaderboard": { "type": "boolean" },
+        "streakDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "unitSystem", "language", "timezone", "theme", "annualWorkoutGoal", "createdAt", "updatedAt"]
+    },
+    "TrainingEnvironment": {
+      "title": "TrainingEnvironment",
+      "description": "Saved training environment with available equipment and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "preset": { "type": "string", "enum": ["home_bodyweight", "home_weights", "gym", "custom"] },
+        "durationMinutes": { "type": "integer" },
+        "daysPerWeek": { "type": "integer" },
+        "goal": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "preset", "durationMinutes", "daysPerWeek", "createdAt", "updatedAt"]
+    },
+    "TrainingPlan": {
+      "title": "TrainingPlan",
+      "description": "Evidence-based weekly workout plan associated with an environment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "environmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "goal": { "type": "string", "maxLength": 64 },
+        "rationale": { "type": "string", "maxLength": 1000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "environmentId", "isActive", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout record containing exercise sets and summary metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "durationSeconds": { "type": "integer" },
+        "totalSets": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "xpEarned": { "type": "integer" },
+        "prCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "dateKey", "durationSeconds", "totalSets", "status", "createdAt", "updatedAt"]
+    },
+    "NutritionLog": {
+      "title": "NutritionLog",
+      "description": "Private meal or snack log entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "proteinGrams": { "type": "number" },
+        "calories": { "type": "number" },
+        "isEstimate": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "name", "proteinGrams", "isEstimate", "createdAt", "updatedAt"]
+    },
+    "HydrationLog": {
+      "title": "HydrationLog",
+      "description": "Private water and beverage entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amountMl": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "label", "amountMl", "createdAt", "updatedAt"]
+    },
+    "SupplementLog": {
+      "title": "SupplementLog",
+      "description": "Private supplement intake log with user-specified amounts only.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "product": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "product", "amount", "createdAt", "updatedAt"]
+    },
+    "BodyMeasurement": {
+      "title": "BodyMeasurement",
+      "description": "Optional fully private body measurement record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weightKg": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Optional daily habit/recovery task entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "completed": { "type": "boolean" },
+        "category": { "type": "string", "enum": ["workout", "recovery", "hydration", "mobility", "walk"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "title", "completed", "category", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Opt-in saved AI coach conversation turn without raw audio.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "text", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Mutual friend invitation record between two users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "fromName", "status", "createdAt", "updatedAt"]
+    },
+    "LeaderboardProjection": {
+      "title": "LeaderboardProjection",
+      "description": "Opt-in minimal competitive summary shared only with accepted friends.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shareWorkouts": { "type": "boolean" },
+        "shareDays": { "type": "boolean" },
+        "shareXp": { "type": "boolean" },
+        "workoutsCount": { "type": "integer" },
+        "activeDays": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "shareWorkouts", "shareDays", "shareXp", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and app preferences."
+    },
+    "/users/{userId}/trainingEnvironments/{envId}": {
+      "schema": { "$ref": "#/entities/TrainingEnvironment" },
+      "description": "User-owned training environments."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/TrainingPlan" },
+      "description": "User-owned training plans."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Private workout history and active workouts."
+    },
+    "/users/{userId}/nutritionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NutritionLog" },
+      "description": "Private nutrition and protein logs."
+    },
+    "/users/{userId}/hydrationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HydrationLog" },
+      "description": "Private hydration logs."
+    },
+    "/users/{userId}/supplementLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SupplementLog" },
+      "description": "Private supplement intake logs."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "#/entities/BodyMeasurement" },
+      "description": "Private optional body measurements."
+    },
+    "/users/{userId}/dailyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Private daily habits and recovery tasks."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Opt-in saved AI coach transcript messages."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Mutual friend invitations readable only by sender and recipient."
+    },
+    "/leaderboardProjections/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardProjection" },
+      "description": "Minimal opt-in competitive summary for accepted friends only."
+    }
+  }
+}
